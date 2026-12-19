@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1b1b1b">
+<title>GIMO Cargo · ¡Cargá el avión!</title>
+<link rel="icon" href="assets/logo-cgm-negro.png">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div id="marco">
+  <div id="escenario">
+    <canvas id="lienzo" width="450" height="800" aria-label="Juego GIMO Cargo"></canvas>
+
+    <!-- Botón de sonido -->
+    <button id="btn-sonido" class="icono-redondo" aria-label="Silenciar música">🔊</button>
+
+    <!-- Controles táctiles -->
+    <div id="controles" class="oculto">
+      <button id="btn-izq" class="btn-carril" aria-label="Mover a la izquierda">◀</button>
+      <button id="btn-der" class="btn-carril" aria-label="Mover a la derecha">▶</button>
+    </div>
+
+    <!-- INICIO -->
+    <section id="pantalla-inicio" class="pantalla">
+      <img class="logo" src="assets/logo-cgm-blanco.png" alt="CGM Cargo">
+      <h1 class="titulo">¡GIMO carga<br>el avión!</h1>
+      <img class="mascota-inicio" src="assets/gimo-original.png" alt="GIMO, la mascota de CGM Cargo">
+      <p class="subtitulo">Ayudá a GIMO a juntar cajas y aprender de logística</p>
+      <div id="niveles-inicio" class="niveles"></div>
+      <button id="btn-jugar" class="btn btn-grande">▶ JUGAR</button>
+      <p class="ayuda">Deslizá o usá ◀ ▶ · En la compu, las flechas ← →</p>
+      <p class="credito">Música: «No Frills Salsa» – Kevin MacLeod (incompetech.com) · CC BY 4.0</p>
+    </section>
+
+    <!-- RESULTADO DEL NIVEL -->
+    <section id="pantalla-resultado" class="pantalla capa oculto">
+      <div class="tarjeta">
+        <h2 id="res-titulo" class="titulo-tarjeta">¡Nivel 1 completado!</h2>
+        <div id="res-estrellas" class="estrellas"></div>
+        <div class="res-fila">
+          <div class="res-dato"><span class="res-etiqueta">Cajas</span><span id="res-cajas" class="res-valor">0</span></div>
+          <div class="res-dato"><span class="res-etiqueta">Meta</span><span id="res-meta" class="res-valor">0</span></div>
+        </div>
+        <div id="res-porcentaje" class="porcentaje">0%</div>
+        <div class="barra"><div id="res-barra" class="barra-relleno"></div></div>
+        <p id="res-mensaje" class="mensaje"></p>
+        <button id="btn-res-continuar" class="btn btn-grande oculto">Continuar ▶</button>
+      </div>
+    </section>
+
+    <!-- PREGUNTA -->
+    <section id="pantalla-pregunta" class="pantalla capa oculto">
+      <div class="tarjeta tarjeta-pregunta">
+        <div class="pregunta-cabecera">
+          <img class="mascota-pregunta" src="assets/gimo-senalando.png" alt="GIMO señalando">
+          <div class="globo">
+            <span class="etiqueta-pregunta">🧠 Pregunta de logística</span>
+            <p id="preg-texto" class="preg-texto"></p>
+          </div>
+        </div>
+        <div id="preg-opciones" class="opciones"></div>
+        <div id="preg-feedback" class="feedback oculto"></div>
+        <button id="btn-preg-continuar" class="btn btn-grande oculto">Continuar ▶</button>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section id="pantalla-final" class="pantalla capa oculto">
+      <div class="tarjeta">
+        <img class="logo logo-chico" src="assets/logo-cgm-blanco.png" alt="CGM Cargo">
+        <h2 class="titulo-tarjeta">🏆 ¡Completaste los 5 niveles!</h2>
+        <img class="mascota-final" src="assets/gimo-entregando.png" alt="GIMO entregando">
+        <div id="final-estrellas" class="estrellas"></div>
+        <p id="final-total" class="mensaje"></p>
+        <div id="final-resumen" class="resumen"></div>
+        <p id="final-bonos" class="mensaje-chico"></p>
+        <button id="btn-otra-vez" class="btn btn-grande">🔁 Jugar de nuevo</button>
+        <button id="btn-final-inicio" class="btn btn-secundario">Inicio</button>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="js/juego.js"></script>
+</body>
+</html>
